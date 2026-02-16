@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SLOTS Coin | Spin the Future</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Solana Web3 -->
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0B0F1A;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            padding: 120px 20px;
+            background: linear-gradient(90deg, #ff0080, #ffcc00);
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px #ff0080; }
+            to { box-shadow: 0 0 40px #ffcc00; }
+        }
+
+        h1 {
+            font-size: 60px;
+            margin: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 15px;
+            padding: 14px 35px;
+            background: black;
+            color: #ffcc00;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 60px 20px;
+        }
+
+        .card {
+            background: #141A2A;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 15px;
+        }
+
+        .slot-machine {
+            font-size: 50px;
+            margin: 20px;
+        }
+
+        footer {
+            background: #05080F;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SLOTS</h1>
+    <p>Spin the Future of Crypto</p>
+    <div>
+        <button class="btn" onclick="connectWallet()">Connect Wallet</button>
+        <a href="#" class="btn">Buy on Raydium</a>
+    </div>
+</header>
+
+<section>
+    <h2>🎰 Spin Demo</h2>
+    <div class="slot-machine" id="slots">🎰 🎰 🎰</div>
+    <button class="btn" onclick="spin()">SPIN</button>
+</section>
+
+<section>
+    <h2>Tokenomics</h2>
+    <div class="card">
+        <p>Total Supply: 777,777,777 SLOTS</p>
+        <p>50% Liquidity</p>
+        <p>20% Community</p>
+        <p>15% Development</p>
+        <p>10% Marketing</p>
+        <p>5% Team</p>
+    </div>
+</section>
+
+<section>
+    <h2>Contract</h2>
+    <div class="card">
+        <p>Blockchain: Solana</p>
+        <p>Mint Address: Coming Soon</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 SLOTS Coin. Built on Solana.</p>
+</footer>
+
+<script>
+    function spin() {
+        const icons = ["🍒", "💎", "7️⃣", "🍀", "🎰"];
+        let result = "";
+        for (let i = 0; i < 3; i++) {
+            result += icons[Math.floor(Math.random() * icons.length)] + " ";
+        }
+        document.getElementById("slots").innerHTML = result;
+    }
+
+    async function connectWallet() {
+        if (window.solana && window.solana.isPhantom) {
+            const response = await window.solana.connect();
+            alert("Connected: " + response.publicKey.toString());
+        } else {
+            alert("Please install Phantom Wallet");
+        }
+    }
+</script>
+
+</body>
+</html>
